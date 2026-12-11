@@ -2,11 +2,14 @@ import boto3
 from botocore.exceptions import ClientError
 from datetime import datetime, timedelta
 import json
+import os
 import requests
 from const import CASE
 from util import APIError, APILimitCalculator, process_response
 
-main_bucket_name = 'commcare-snowflake-data-sync'
+# The Lambda stack (data_and_analytics_iac_aws/stacks/lambda.yaml) sets BUCKET_NAME
+# per project; fall back to the shared bucket for functions deployed without it.
+main_bucket_name = os.environ.get('BUCKET_NAME') or 'commcare-snowflake-data-sync'
 base_commcare_url = 'https://www.commcarehq.org'
 base_staging_url = 'https://staging.commcarehq.org'
 
